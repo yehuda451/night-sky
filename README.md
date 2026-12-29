@@ -1,8 +1,8 @@
 # Night Sky
 
-ערכת נושא ל-Claude Code באפליקציות המחשב והנייד: שמיים שחורים עם כוכבים במצב כהה, שחר בהיר במצב בהיר, והדגשות בכתום.
+ערכת נושא ל-Claude Code באפליקציות המחשב והנייד: שמיים שחורים עם כוכבים זוהרים וערפילית כתומה במצב כהה, שחר בהיר במצב בהיר, והדגשות בכתום.
 
-A calm theme with warm orange accents for Claude Code in the desktop and mobile apps, a black, starry sky in dark mode and pale dawn in light mode.
+A calm theme with warm orange accents for Claude Code in the desktop and mobile apps, a black sky with softly glowing stars and an orange haze in dark mode and pale dawn in light mode.
 
 ## Install
 

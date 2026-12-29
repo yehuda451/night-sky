@@ -1,4 +1,4 @@
-import type { Register, ThemeSetArgs } from 'claude-code'
+import type { Register, ThemeColors, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 import { STARS } from './stars'
@@ -23,25 +23,40 @@ const { theme } = makeColors({
     gray: {
       anchors: {
         'surface-0': '#000000',
-        'surface-1': '#0e0e0e',
-        'surface-2': '#171717',
-        'surface-3': '#1f1f1f',
-        'text-primary': '#f2f0ed',
-        'text-secondary': '#c9c5bf',
-        'text-muted': '#a39e97',
+        'surface-1': '#120c09',
+        'surface-2': '#1c130f',
+        'surface-3': '#251914',
+        'text-primary': '#f5efe9',
+        'text-secondary': '#d3c6bc',
+        'text-muted': '#b3a499',
       },
     },
   },
 })
 
+// The person's own messages sit in a warm bubble, in both modes.
+const colors: ThemeColors = {
+  ...theme,
+  inputs: {
+    light: { ...theme.inputs.light, 'bg-user-message': '#f8dccf', 'text-user-message': '#3a1f14' },
+    dark: { ...theme.inputs.dark, 'bg-user-message': '#3a1f14', 'text-user-message': '#f9e9df' },
+  },
+}
+
 const LOOK: ThemeSetArgs = {
-  colors: theme,
+  colors,
   backdrop: { scene: 'stars', glass: { blur: 8, opacity: 0.3 } },
+}
+
+const STYLED: ThemeSetArgs = {
+  ...LOOK,
+  style: { UserMessage: { borderColor: 'border-accent', borderWidth: 1, radius: 18 } },
 }
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    const set = await $.theme.set(LOOK)
+    // A build that takes no `style` throws, and gets the look without it.
+    const set = await $.theme.set(STYLED).catch(() => $.theme.set(LOOK))
 
     if (!set.isDrawn) {
       $.ui.log(set.reason)
