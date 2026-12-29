@@ -1,8 +1,9 @@
 import type { Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
+import { STARS } from './stars'
 
-// Early dawn by day, deep indigo by night, with Claude's warm orange as the accent.
+// Early dawn by day, a black, starry sky by night, with Claude's warm orange as the accent.
 const { theme } = makeColors({
   label: 'Night Sky',
   roles: { accent: '#d97757', danger: '#c23a5e', success: '#3b8a6e', warning: '#b8921e', pro: '#8a5cc7' },
@@ -21,13 +22,13 @@ const { theme } = makeColors({
   dark: {
     gray: {
       anchors: {
-        'surface-0': '#11142a',
-        'surface-1': '#181c36',
-        'surface-2': '#1f2442',
-        'surface-3': '#262b4c',
-        'text-primary': '#e8eafa',
-        'text-secondary': '#c0c5e2',
-        'text-muted': '#9da4c8',
+        'surface-0': '#000000',
+        'surface-1': '#0e0e0e',
+        'surface-2': '#171717',
+        'surface-3': '#1f1f1f',
+        'text-primary': '#f2f0ed',
+        'text-secondary': '#c9c5bf',
+        'text-muted': '#a39e97',
       },
     },
   },
@@ -35,7 +36,7 @@ const { theme } = makeColors({
 
 const LOOK: ThemeSetArgs = {
   colors: theme,
-  backdrop: { gradient: { stops: ['surface-0', 'surface-2'] } },
+  backdrop: { scene: 'stars', glass: { blur: 8, opacity: 0.3 } },
 }
 
 export const register: Register = on => {
@@ -47,5 +48,15 @@ export const register: Register = on => {
     }
 
     return next(e)
+  })
+
+  on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
+    if ((e.surface !== 'desktop' && e.surface !== 'mobile') || e.props.plugin !== $.plugin.name || e.props.scene !== 'stars') {
+      return next(e)
+    }
+
+    const { Svg } = $.ui.resolve(e)
+
+    return <Svg source={STARS} alt="A quiet field of stars" isInteractive />
   })
 }

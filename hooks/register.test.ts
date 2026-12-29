@@ -17,3 +17,16 @@ test('sets the theme once, with both modes', async ($, on) => {
   expect(Object.keys(looks[0]?.colors?.inputs.light ?? {}).length > 50).toBe(true)
   expect(Object.keys(looks[0]?.colors?.inputs.dark ?? {}).length > 50).toBe(true)
 })
+
+test('draws the stars on desktop and mobile', async $ => {
+  for (const surface of ['desktop', 'mobile'] as const) {
+    const ui = await $.ui.mount({
+      plugin: 'night-sky',
+      surface,
+      component: 'Backdrop',
+      props: { scene: 'stars', plugin: 'night-sky', glass: false },
+    })
+    expect(JSON.stringify(await ui.drawn()).includes('<circle')).toBe(true)
+    await ui.unmount()
+  }
+})
