@@ -1,0 +1,5 @@
+{
+  "name": "night-sky",
+  "owner": { "name": "yehuda451" },
+  "plugins": [{ "name": "night-sky", "source": "./" }]
+}
